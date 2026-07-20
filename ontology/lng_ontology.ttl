@@ -1,0 +1,37 @@
+@prefix lng:  <https://example.org/ontology/lng-crew#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Compact LNG equipment ontology for the CrewAI grounding tool.
+#
+# This is a smaller sibling of the ontology in the
+# lng-plant-ontology-kg repo (same portfolio, deeper standalone
+# treatment there: SHACL shapes, OWL-RL reasoning, SPARQL-UPDATE
+# rules). Here the ontology exists to do one job well: give the
+# crew's KnowledgeGraphTool a real, queryable schema to ground
+# answers in, instead of an ad hoc Python dict.
+#################################################################
+
+<https://example.org/ontology/lng-crew> a owl:Ontology ;
+    rdfs:label "LNG Equipment Ontology (CrewAI grounding layer)" .
+
+lng:Equipment a owl:Class ; rdfs:label "Equipment" .
+lng:Compressor a owl:Class ; rdfs:subClassOf lng:Equipment ; rdfs:label "Compressor" .
+lng:Pump a owl:Class ; rdfs:subClassOf lng:Equipment ; rdfs:label "Pump" .
+lng:HeatExchanger a owl:Class ; rdfs:subClassOf lng:Equipment ; rdfs:label "Heat Exchanger" .
+
+lng:Sensor a owl:Class ; rdfs:label "Sensor" .
+lng:Measurement a owl:Class ; rdfs:label "Measurement" .
+lng:FailureMode a owl:Class ; rdfs:label "Failure Mode" .
+
+lng:partOfTrain a owl:ObjectProperty ; rdfs:domain lng:Equipment .
+lng:hasSensor a owl:ObjectProperty ; rdfs:domain lng:Equipment ; rdfs:range lng:Sensor .
+lng:producedMeasurement a owl:ObjectProperty ; rdfs:domain lng:Sensor ; rdfs:range lng:Measurement .
+lng:hasFailureMode a owl:ObjectProperty ; rdfs:domain lng:Equipment ; rdfs:range lng:FailureMode .
+
+lng:ratedPowerKW a owl:DatatypeProperty ; rdfs:domain lng:Equipment ; rdfs:range xsd:decimal .
+lng:measurementValue a owl:DatatypeProperty ; rdfs:domain lng:Measurement ; rdfs:range xsd:decimal .
+lng:thresholdHigh a owl:DatatypeProperty ; rdfs:domain lng:Sensor ; rdfs:range xsd:decimal .
+lng:observedAt a owl:DatatypeProperty ; rdfs:domain lng:Measurement ; rdfs:range xsd:dateTime .
